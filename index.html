@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djawara Barbershop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #06122E;
+            color: white;
+            min-height: 100vh;
+        }
+        /* NAVBAR */
+        
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 50px;
+            border-bottom: 1px solid #B7F05A;
+        }
+        
+        .logo {
+            background: #B7F05A;
+            color: #06122E;
+            font-size: 30px;
+            font-weight: 700;
+            padding: 2px 10px;
+            line-height: 1.2;
+        }
+        
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+        
+        .menu a:hover {
+            color: #B7F05A;
+        }
+        
+        .active {
+            background: #B7F05A;
+            color: #06122E !important;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .profile {
+            color: #B56CFF;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        /* HERO */
+        
+        .hero {
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+        }
+        
+        .hero span {
+            background: #B7F05A;
+            color: #06122E;
+            padding: 0 10px;
+        }
+        
+        .hero p {
+            margin-top: 10px;
+            margin-bottom: 25px;
+            color: #d8d8d8;
+            font-size: 15px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-outline {
+            border: 2px solid #B7F05A;
+            background: transparent;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .btn-outline:hover {
+            background: #B7F05A;
+            color: #06122E;
+        }
+        
+        .btn-solid {
+            background: #B7F05A;
+            color: #06122E;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .btn-solid:hover {
+            opacity: .9;
+        }
+        
+        @media(max-width:900px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Djawara
+        </div>
+
+        <ul class="menu">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="kapster.html">Kapster</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="style.html">Style</a></li>
+            <li><a href="pricelist.html">Pricelist</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="profile">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <h1>
+            Djawara
+            <span>Barbershop</span>
+        </h1>
+
+        <p>
+            Get the most professional haircut for you
+        </p>
+
+        <div class="buttons">
+            <button class="btn-outline">
+            About Us
+        </button>
+
+            <button class="btn-solid">
+            Book Now
+        </button>
+        </div>
+
+    </section>
+
+</body>
+
+</html>

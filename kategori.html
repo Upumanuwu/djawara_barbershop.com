@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kategori - Admin Djawara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#06122E;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    border-right:1px solid #B7F05A;
+    padding:20px;
+}
+
+.logo{
+    background:#B7F05A;
+    color:#06122E;
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+    padding:5px;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:20px;
+    margin-bottom:8px;
+}
+
+.sidebar a.active{
+    background:#B7F05A;
+    color:#06122E;
+    font-weight:600;
+}
+
+.logout{
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#8A2BE2;
+    color:white;
+    cursor:pointer;
+}
+
+/* Content */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.top{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.btn-tambah{
+    background:#B7F05A;
+    color:#06122E;
+    border:none;
+    padding:8px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.table-box{
+    width:600px;
+    margin:auto;
+    border:1px solid #B7F05A;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#B7F05A;
+    color:#06122E;
+    padding:10px;
+    font-size:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    font-size:12px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.btn-ubah{
+    background:#B7F05A;
+    color:#06122E;
+    border:none;
+    padding:5px 10px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.btn-hapus{
+    background:#ff5252;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">Djawara</div>
+
+    <a href="pelanggan.html">Pesanan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="kategori.html" class="active">Kategori</a>
+    <a href="kapster-admin.html">Kapster</a>
+    <a href="dashboard.html">Profil</a>
+    <a href="password.html">Password</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="admin.html">Admin</a>
+
+    <button class="logout" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<div class="content">
+
+    <h1 class="title">Kategori</h1>
+
+    <div class="top">
+        <button class="btn-tambah" onclick="tambahKategori()">
+            Tambah
+        </button>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Kategori</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="kategoriTable"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Data Awal */
+
+let kategori =
+JSON.parse(localStorage.getItem("kategori")) || [
+
+{id:24,nama:"BOWL CUT",harga:"Rp 20.000"},
+{id:15,nama:"BUZZ CUT",harga:"Rp 20.000"},
+{id:20,nama:"COMMA HAIR",harga:"Rp 20.000"},
+{id:26,nama:"CROP CUT",harga:"Rp 20.000"},
+{id:18,nama:"CURTAIN HAIRCUT",harga:"Rp 15.000"},
+{id:27,nama:"EDGAR CUT",harga:"Rp 20.000"},
+{id:25,nama:"FRENCH CROP",harga:"Rp 25.000"},
+{id:19,nama:"FRINGE HAIRCUT",harga:"Rp 20.000"},
+{id:11,nama:"HAIR COLOR",harga:"Rp 120.000"},
+{id:14,nama:"LOW FADE",harga:"Rp 20.000"}
+
+];
+
+tampilkanKategori();
+
+function tampilkanKategori(){
+
+let html="";
+
+kategori.forEach((item,index)=>{
+
+html += `
+<tr>
+
+<td>${item.id}</td>
+<td>${item.nama}</td>
+<td>${item.harga}</td>
+
+<td>
+
+<button class="btn-ubah"
+onclick="ubahKategori(${index})">
+
+Ubah
+
+</button>
+
+<button class="btn-hapus"
+onclick="hapusKategori(${index})">
+
+Hapus
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("kategoriTable")
+.innerHTML = html;
+
+}
+
+/* Tambah */
+
+function tambahKategori(){
+
+let nama = prompt("Nama Kategori");
+if(!nama) return;
+
+let harga = prompt("Harga");
+if(!harga) return;
+
+kategori.push({
+
+id: Date.now(),
+
+nama:nama,
+
+harga:harga
+
+});
+
+simpan();
+
+}
+
+/* Ubah */
+
+function ubahKategori(index){
+
+let nama =
+prompt(
+"Nama Kategori",
+kategori[index].nama
+);
+
+if(!nama) return;
+
+let harga =
+prompt(
+"Harga",
+kategori[index].harga
+);
+
+if(!harga) return;
+
+kategori[index].nama = nama;
+kategori[index].harga = harga;
+
+simpan();
+
+}
+
+/* Hapus */
+
+function hapusKategori(index){
+
+if(confirm("Hapus kategori ini?")){
+
+kategori.splice(index,1);
+
+simpan();
+
+}
+
+}
+
+/* Simpan */
+
+function simpan(){
+
+localStorage.setItem(
+"kategori",
+JSON.stringify(kategori)
+);
+
+tampilkanKategori();
+
+}
+
+/* Logout */
+
+function logout(){
+
+if(confirm("Yakin ingin logout?")){
+
+localStorage.removeItem("loginAdmin");
+
+window.location.href =
+"admin-login.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

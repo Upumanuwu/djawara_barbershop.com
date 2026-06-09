@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laporan - Admin Djawara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#06122E;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    border-right:1px solid #B7F05A;
+    padding:20px;
+}
+
+.logo{
+    background:#B7F05A;
+    color:#06122E;
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+    padding:5px;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin-bottom:8px;
+    border-radius:20px;
+}
+
+.sidebar a.active{
+    background:#B7F05A;
+    color:#06122E;
+    font-weight:600;
+}
+
+.logout{
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#8A2BE2;
+    color:white;
+    cursor:pointer;
+}
+
+/* CONTENT */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.table-box{
+    border:1px solid #B7F05A;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#B7F05A;
+    color:#06122E;
+    padding:10px;
+    font-size:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    font-size:12px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.completed{
+    background:#00c853;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.cancelled{
+    background:#ff5252;
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.pending{
+    background:#ffc107;
+    color:black;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">Djawara</div>
+
+<a href="pelanggan.html">Pesanan</a>
+<a href="jadwal.html">Jadwal</a>
+<a href="kategori.html">Kategori</a>
+<a href="kapster-admin.html">Kapster</a>
+<a href="dashboard.html">Profil</a>
+<a href="password.html">Password</a>
+<a href="laporan.html" class="active">Laporan</a>
+<a href="admin.html">Admin</a>
+
+<button class="logout" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<div class="content">
+
+<h1 class="title">Laporan</h1>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Kapster</th>
+<th>Kategori</th>
+<th>Jadwal</th>
+<th>Harga</th>
+<th>Waktu Order</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="laporanTable">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+/* DATA LAPORAN */
+
+let laporan =
+JSON.parse(localStorage.getItem("pesanan")) || [
+
+{
+id:21,
+user:"Nurdin",
+kapster:"Riski",
+kategori:"HAIR COLOR",
+jadwal:"2024-04-27 20:00",
+harga:"Rp 120.000",
+waktu:"2024-05-01 02:41:34",
+status:"COMPLETED"
+},
+
+{
+id:22,
+user:"Nurdin",
+kapster:"Mardian",
+kategori:"MULLET",
+jadwal:"2024-05-01 18:40",
+harga:"Rp 20.000",
+waktu:"2024-05-01 02:43:42",
+status:"COMPLETED"
+},
+
+{
+id:23,
+user:"User",
+kapster:"Mardian",
+kategori:"MULLET",
+jadwal:"2024-06-06 10:00",
+harga:"Rp 20.000",
+waktu:"2024-05-06 15:42:39",
+status:"CANCELED"
+},
+
+{
+id:24,
+user:"User",
+kapster:"Mardian",
+kategori:"HAIR COLOR",
+jadwal:"2024-05-07 10:00",
+harga:"Rp 120.000",
+waktu:"2024-05-06 15:42:46",
+status:"CANCELED"
+}
+
+];
+
+tampilkanLaporan();
+
+function tampilkanLaporan(){
+
+let html="";
+
+laporan.forEach(item=>{
+
+let badge="";
+
+if(item.status==="COMPLETED"){
+badge='<span class="completed">COMPLETED</span>';
+}
+else if(item.status==="CANCELED"){
+badge='<span class="cancelled">CANCELED</span>';
+}
+else{
+badge='<span class="pending">PENDING</span>';
+}
+
+html += `
+<tr>
+
+<td>${item.id}</td>
+<td>${item.user}</td>
+<td>${item.kapster}</td>
+<td>${item.kategori}</td>
+<td>${item.jadwal}</td>
+<td>${item.harga}</td>
+<td>${item.waktu}</td>
+<td>${badge}</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("laporanTable").innerHTML = html;
+
+}
+
+function logout(){
+
+if(confirm("Yakin logout?")){
+
+localStorage.removeItem("loginAdmin");
+
+window.location.href =
+"admin-login.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

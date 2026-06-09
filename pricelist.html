@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricelist - Djawara Barbershop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#06122E;
+            color:white;
+            min-height:100vh;
+        }
+
+        /* Navbar */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px 50px;
+            border-bottom:1px solid #B7F05A;
+        }
+
+        .logo{
+            background:#B7F05A;
+            color:#06122E;
+            font-size:30px;
+            font-weight:700;
+            padding:2px 10px;
+        }
+
+        .menu{
+            display:flex;
+            list-style:none;
+            gap:35px;
+        }
+
+        .menu a{
+            text-decoration:none;
+            color:white;
+            font-size:14px;
+        }
+
+        .active{
+            background:#B7F05A;
+            color:#06122E !important;
+            padding:6px 18px;
+            border-radius:20px;
+            font-weight:500;
+        }
+
+        .profile{
+            color:#B56CFF;
+            font-size:20px;
+        }
+
+        /* Pricelist */
+        .container{
+            width:80%;
+            margin:20px auto;
+        }
+
+        .title{
+            font-size:42px;
+            margin-bottom:40px;
+        }
+
+        .content{
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            gap:50px;
+        }
+
+        .price-list{
+            flex:1;
+        }
+
+        .price-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+        }
+
+        .service-name{
+            font-size:28px;
+            font-weight:600;
+        }
+
+        .price{
+            background:#B7F05A;
+            color:#06122E;
+            padding:8px 15px;
+            border-radius:10px;
+            font-weight:700;
+        }
+
+        .image-box{
+            flex:1;
+            display:flex;
+            justify-content:center;
+        }
+
+        .image-box img{
+            width:100%;
+            max-width:500px;
+            height:320px;
+            object-fit:cover;
+            border:4px solid #B7F05A;
+            border-radius:15px;
+        }
+
+        @media(max-width:900px){
+
+            .content{
+                flex-direction:column;
+            }
+
+            .service-name{
+                font-size:20px;
+            }
+
+            .image-box img{
+                height:250px;
+            }
+        }
+
+        @media(max-width:768px){
+
+            .navbar{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            .menu{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .container{
+                width:95%;
+            }
+
+            .title{
+                font-size:32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">Djawara</div>
+
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="kapster.html">Kapster</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="style.html">Style</a></li>
+            <li><a href="pricelist.html" class="active">Pricelist</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="profile">👤</div>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 class="title">Pricelist</h1>
+
+        <div class="content">
+
+            <div class="price-list">
+
+                <div class="price-item">
+                    <span class="service-name">Haircut</span>
+                    <span class="price">Rp 20.000</span>
+                </div>
+
+                <div class="price-item">
+                    <span class="service-name">Beard Trim</span>
+                    <span class="price">Rp 10.000</span>
+                </div>
+
+                <div class="price-item">
+                    <span class="service-name">Razor Cut</span>
+                    <span class="price">Rp 20.000</span>
+                </div>
+
+                <div class="price-item">
+                    <span class="service-name">Shaves</span>
+                    <span class="price">Rp 10.000</span>
+                </div>
+
+                <div class="price-item">
+                    <span class="service-name">Styling</span>
+                    <span class="price">Rp 10.000</span>
+                </div>
+
+            </div>
+
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1000"
+                    alt="Barbershop">
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

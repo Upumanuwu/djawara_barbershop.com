@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pelanggan - Admin Djawara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#06122E;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    border-right:1px solid #B7F05A;
+    padding:20px;
+}
+
+.logo{
+    background:#B7F05A;
+    color:#06122E;
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+    padding:5px;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:20px;
+}
+
+.sidebar a.active{
+    background:#B7F05A;
+    color:#06122E;
+    font-weight:600;
+}
+
+.logout{
+    margin-top:30px;
+    width:100%;
+    border:none;
+    padding:12px;
+    border-radius:20px;
+    background:#8A2BE2;
+    color:white;
+    cursor:pointer;
+}
+
+/* CONTENT */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.table-container{
+    border:1px solid #B7F05A;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#B7F05A;
+    color:#06122E;
+    padding:10px;
+    font-size:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    font-size:12px;
+}
+
+.status{
+    padding:5px 10px;
+    border-radius:10px;
+    color:white;
+    font-size:11px;
+}
+
+.confirmed{
+    background:#28a745;
+}
+
+.pending{
+    background:#ffc107;
+    color:black;
+}
+
+.btn-ubah{
+    background:#B7F05A;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:11px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">Djawara</div>
+
+    <a href="#" class="active">Pesanan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="kategori.html">Kategori</a>
+    <a href="kapster-admin.html">Kapster</a>
+    <a href="dashboard.html">Profil</a>
+    <a href="#">Password</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="#">Admin</a>
+
+    <button class="logout" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<div class="content">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Kapster</th>
+                    <th>Kategori</th>
+                    <th>Jadwal</th>
+                    <th>Harga</th>
+                    <th>Waktu Order</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataPelanggan"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Data Awal */
+
+let pelanggan = JSON.parse(
+localStorage.getItem("dataPelanggan")
+) || [
+
+{
+id:28,
+user:"User",
+kapster:"Mardian",
+kategori:"LOW FADE",
+jadwal:"2024-06-22 20:00",
+harga:"Rp 20.000",
+order:"2024-05-16 19:55",
+status:"CONFIRMED"
+},
+
+{
+id:30,
+user:"Idris Ibung",
+kapster:"Riski",
+kategori:"Potong + Keramas",
+jadwal:"2024-05-18 10:00",
+harga:"Rp 50.000",
+order:"2024-05-16 20:00",
+status:"CONFIRMED"
+},
+
+{
+id:31,
+user:"User",
+kapster:"Riski",
+kategori:"LOW FADE",
+jadwal:"2024-05-17 13:00",
+harga:"Rp 20.000",
+order:"2024-05-16 21:36",
+status:"PENDING"
+},
+
+{
+id:32,
+user:"User",
+kapster:"Mardian",
+kategori:"QUIFF",
+jadwal:"2024-07-24 12:00",
+harga:"Rp 20.000",
+order:"2024-05-23 01:00",
+status:"PENDING"
+}
+
+];
+
+tampilkanData();
+
+function tampilkanData(){
+
+let html="";
+
+pelanggan.forEach((item,index)=>{
+
+html += `
+<tr>
+
+<td>${item.id}</td>
+<td>${item.user}</td>
+<td>${item.kapster}</td>
+<td>${item.kategori}</td>
+<td>${item.jadwal}</td>
+<td>${item.harga}</td>
+<td>${item.order}</td>
+
+<td>
+<span class="status ${item.status === 'CONFIRMED' ? 'confirmed' : 'pending'}">
+${item.status}
+</span>
+</td>
+
+<td>
+<button class="btn-ubah"
+onclick="ubahData(${index})">
+Ubah
+</button>
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("dataPelanggan")
+.innerHTML = html;
+
+}
+
+/* UBAH DATA */
+
+function ubahData(index){
+
+let user =
+prompt("Nama User", pelanggan[index].user);
+
+if(user === null) return;
+
+let kapster =
+prompt("Kapster", pelanggan[index].kapster);
+
+if(kapster === null) return;
+
+let kategori =
+prompt("Kategori", pelanggan[index].kategori);
+
+if(kategori === null) return;
+
+pelanggan[index].user = user;
+pelanggan[index].kapster = kapster;
+pelanggan[index].kategori = kategori;
+
+localStorage.setItem(
+"dataPelanggan",
+JSON.stringify(pelanggan)
+);
+
+tampilkanData();
+
+alert("Data berhasil diubah!");
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+if(confirm("Yakin ingin logout?")){
+
+localStorage.removeItem("loginAdmin");
+
+window.location.href="admin-login.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

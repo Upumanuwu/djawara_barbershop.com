@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#06122E;
+display:flex;
+height:100vh;
+color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:250px;
+border-right:1px solid #B7F05A;
+padding:20px;
+}
+
+.logo{
+background:#B7F05A;
+color:#06122E;
+font-weight:bold;
+font-size:30px;
+padding:5px 15px;
+display:inline-block;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+text-decoration:none;
+color:white;
+padding:12px;
+margin-bottom:8px;
+border-radius:20px;
+font-weight:500;
+}
+
+.sidebar a.active{
+background:#B7F05A;
+color:#06122E;
+}
+
+.logout{
+margin-top:30px;
+background:#8A2BE2;
+width:100%;
+border:none;
+padding:12px;
+border-radius:20px;
+color:white;
+cursor:pointer;
+}
+
+/* CONTENT */
+
+.content{
+flex:1;
+padding:40px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.profile-card{
+width:900px;
+border:1px solid #B7F05A;
+border-radius:10px;
+padding:30px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.form{
+width:50%;
+}
+
+.form h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.form label{
+display:block;
+margin-top:10px;
+margin-bottom:5px;
+}
+
+.form input{
+width:100%;
+height:40px;
+background:#253552;
+border:1px solid #B7F05A;
+border-radius:5px;
+padding:10px;
+color:white;
+}
+
+.btn{
+margin-top:20px;
+width:100%;
+height:40px;
+background:#B7F05A;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.avatar{
+width:280px;
+height:280px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:150px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">Djawara</div>
+
+<a href="pelanggan.html">Pesanan</a>
+<a href="jadwal.html">Jadwal</a>
+<a href="kategori.html">Kategori</a>
+<a href="kapster-admin.html">Kapster</a>
+<a href="dashboard.html" class="active">Profil</a>
+<a href="password.html">Password</a>
+<a href="laporan.html">Laporan</a>
+<a href="admin.html">Admin</a>
+
+<button class="logout" onclick="logout()">
+    Logout
+</button>
+
+<script>
+
+function logout(){
+
+    if(confirm("Yakin ingin logout?")){
+
+        localStorage.removeItem("loginAdmin");
+
+        window.location.href = "admin-login.html";
+
+    }
+
+}
+
+</script>
+
+</div>
+
+<div class="content">
+
+<div class="profile-card">
+
+<div class="form">
+
+<h1>Profil</h1>
+
+<label>Username</label>
+<input value="owner">
+
+<label>Email</label>
+<input value="owner@gmail.com">
+
+<label>Nama</label>
+<input value="Owner">
+
+<label>Nomor Telepon</label>
+<input value="081549193834">
+
+<label>Alamat</label>
+<input value="JL. Setia Yakin">
+
+<button class="btn">
+Ubah
+</button>
+
+</div>
+
+<div class="avatar">
+👤
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

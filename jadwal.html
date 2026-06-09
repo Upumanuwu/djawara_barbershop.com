@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jadwal - Admin Djawara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#06122E;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    border-right:1px solid #B7F05A;
+    padding:20px;
+}
+
+.logo{
+    background:#B7F05A;
+    color:#06122E;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    padding:5px;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:20px;
+    margin-bottom:8px;
+}
+
+.sidebar a.active{
+    background:#B7F05A;
+    color:#06122E;
+    font-weight:600;
+}
+
+.logout{
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#8A2BE2;
+    color:white;
+    cursor:pointer;
+}
+
+/* Content */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.top{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.btn-tambah{
+    background:#B7F05A;
+    color:#06122E;
+    border:none;
+    padding:8px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.table-box{
+    border:1px solid #B7F05A;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#B7F05A;
+    color:#06122E;
+    padding:10px;
+    font-size:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    font-size:12px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.available{
+    color:#8aff8a;
+    font-weight:600;
+}
+
+.booked{
+    color:#ffd54f;
+    font-weight:600;
+}
+
+.btn-hapus{
+    background:#ff5252;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">Djawara</div>
+
+    <a href="pelanggan.html">Pesanan</a>
+    <a href="jadwal.html" class="active">Jadwal</a>
+    <a href="kategori.html">Kategori</a>
+    <a href="kapster-admin.html">Kapster</a>
+    <a href="dashboard.html">Profil</a>
+    <a href="#">Password</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="#">Admin</a>
+
+    <button class="logout" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<div class="content">
+
+    <h1 class="title">Jadwal</h1>
+
+    <div class="top">
+        <button class="btn-tambah" onclick="tambahJadwal()">
+            Tambah
+        </button>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Kapster</th>
+                    <th>Kategori</th>
+                    <th>Tanggal</th>
+                    <th>Jam</th>
+                    <th>Harga</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="jadwalTable"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+
+/* DATA AWAL */
+
+let jadwal =
+JSON.parse(localStorage.getItem("jadwal")) || [
+
+{
+id:49,
+kapster:"Riski",
+kategori:"LOW FADE",
+tanggal:"2024-07-25",
+jam:"16:20",
+harga:"Rp 20.000",
+status:"AVAILABLE"
+},
+
+{
+id:55,
+kapster:"Mardian",
+kategori:"QUIFF",
+tanggal:"2024-07-24",
+jam:"12:00",
+harga:"Rp 20.000",
+status:"BOOKED"
+},
+
+{
+id:50,
+kapster:"Mardian",
+kategori:"CURTAIN HAIRCUT",
+tanggal:"2024-06-30",
+jam:"12:59",
+harga:"Rp 15.000",
+status:"AVAILABLE"
+}
+
+];
+
+tampilkanJadwal();
+
+/* TAMPILKAN DATA */
+
+function tampilkanJadwal(){
+
+let html="";
+
+jadwal.forEach((item,index)=>{
+
+html += `
+<tr>
+
+<td>${item.id}</td>
+<td>${item.kapster}</td>
+<td>${item.kategori}</td>
+<td>${item.tanggal}</td>
+<td>${item.jam}</td>
+<td>${item.harga}</td>
+
+<td class="${item.status==='AVAILABLE'
+? 'available'
+: 'booked'}">
+
+${item.status}
+
+</td>
+
+<td>
+
+<button class="btn-hapus"
+onclick="hapusJadwal(${index})">
+
+Hapus
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("jadwalTable")
+.innerHTML = html;
+
+}
+
+/* TAMBAH */
+
+function tambahJadwal(){
+
+let kapster = prompt("Nama Kapster");
+if(!kapster) return;
+
+let kategori = prompt("Kategori");
+if(!kategori) return;
+
+let tanggal = prompt("Tanggal (YYYY-MM-DD)");
+if(!tanggal) return;
+
+let jam = prompt("Jam");
+if(!jam) return;
+
+let harga = prompt("Harga");
+if(!harga) return;
+
+jadwal.push({
+
+id: Date.now(),
+
+kapster: kapster,
+
+kategori: kategori,
+
+tanggal: tanggal,
+
+jam: jam,
+
+harga: harga,
+
+status:"AVAILABLE"
+
+});
+
+simpan();
+
+}
+
+/* HAPUS */
+
+function hapusJadwal(index){
+
+if(confirm("Hapus jadwal ini?")){
+
+jadwal.splice(index,1);
+
+simpan();
+
+}
+
+}
+
+/* SIMPAN */
+
+function simpan(){
+
+localStorage.setItem(
+"jadwal",
+JSON.stringify(jadwal)
+);
+
+tampilkanJadwal();
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+if(confirm("Yakin logout?")){
+
+localStorage.removeItem("loginAdmin");
+
+window.location.href =
+"admin-login.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body {
+    background: #07122F;
+    color: white;
+    height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 50px;
+    border-bottom: 1px solid #C8F169;
+}
+
+.logo {
+    background: #C8F169;
+    color: #07122F;
+    font-weight: 700;
+    padding: 8px 15px;
+    font-size: 24px;
+}
+
+.menu {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.active {
+    background: #C8F169;
+    padding: 6px 15px;
+    border-radius: 20px;
+    color: #07122F !important;
+}
+
+.profile {
+    color: #A65CFF;
+    font-size: 20px;
+}
+
+.hero {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 700;
+}
+
+.hero span {
+    background: #C8F169;
+    color: #07122F;
+    padding: 0 10px;
+}
+
+.hero p {
+    margin: 15px 0 25px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #C8F169;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-solid {
+    background: #C8F169;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
